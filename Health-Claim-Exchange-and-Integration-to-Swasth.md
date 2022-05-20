@@ -4,7 +4,7 @@
 
 ## Objective
 
-The main objective of this document is to provide a guideline to the integrators on how to integrate with sandbox HCX by doing the following: \
+The main objective of this document is to provide a guideline to the integrators on how to integrate with sandbox HCX by doing the following:
 
 
 
