@@ -221,4 +221,4 @@ JWE Helper Library is available on swasth github repo to create the JWE encrypte
 
 3. Sample FHIR Object - WIP
 
-    The HCX Domain specifications group is working on creating the FHIR object and this section will be updated accordingly.
+    The HCX Domain specifications group is working on creating the FHIR object. Sample FHIR objects are available at [Github link](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/tree/sprint-14/demo-app/sample%20FHIR)
