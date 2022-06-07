@@ -1,5 +1,5 @@
 
-# Integration steps for HCX Sandbox 
+# Integration details for HCX Sandbox 
 
 
 ## Objective
