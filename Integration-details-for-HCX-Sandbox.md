@@ -60,13 +60,14 @@ A sample of the Generate token API can be found in the example postman collectio
 
 
 ### Below are the key Business APIs of HCX:
-
-1. Check Eligibility : This API is called by the provider to the payer to check the eligibility of the patient as per the policy. More tech details of this API can be found [here](https://docs.hcxprotocol.io/hcx-technical-specifications/open-protocol/key-components-building-blocks/api-structure)
-2. PreAuth : This API is called by the provider to do a pre authorization of the claim. More tech details of this API can be found [here](https://docs.hcxprotocol.io/hcx-technical-specifications/open-protocol/key-components-building-blocks/api-structure#preauth-submit)
-3. Claim : This API is called by the provider to the payer to do an actual Claim submission as per the expenses incurred. Ideally the Claim should be linked with the Preauth and Check Eligibility calls done. More tech details of this API can be found [here](https://docs.hcxprotocol.io/hcx-technical-specifications/open-protocol/key-components-building-blocks/api-structure#claim-submit)
-4. Payment : This is a payment notification API which is done by the payer to the provider notifying them that the payment is done. More details of this API can be found [here](https://docs.swasth.app/v0.7-draft/hcx-technical-specifications/open-protocol/key-components-building-blocks/api-structure#payments)
-5. Status API : This API is useful for knowing the Status of the API call. More technical information about this APIs can be found [here](https://docs.hcxprotocol.io/hcx-technical-specifications/open-protocol/key-components-building-blocks/api-structure#hcx-status)
-6. Registry Search API : This API is useful in finding a registered user in HCX. More technical information about this API can be found [here](https://docs.hcxprotocol.io/hcx-technical-specifications/open-protocol/registries)
+| API                                                                                                                                            	| Details                                                                                                                                                                                               	|
+|------------------------------------------------------------------------------------------------------------------------------------------------	|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
+| [Check Eligibility](https://docs.hcxprotocol.io/hcx-technical-specifications/open-protocol/key-components-building-blocks/api-structure)       	| This API is called by the provider to the payer to check the eligibility of the patient as per the policy.                                                                                            	|
+| [PreAuth](https://docs.hcxprotocol.io/hcx-technical-specifications/open-protocol/key-components-building-blocks/api-structure#preauth-submit)  	| This API is called by the provider to do a pre-authorization of the claim.                                                                                                                            	|
+| [Claim](https://docs.hcxprotocol.io/hcx-technical-specifications/open-protocol/key-components-building-blocks/api-structure#claim-submit)      	| This API is called by the provider to the payer to do an actual Claim submission as per the expenses incurred. Ideally, the Claim should be linked with the Preauth and Check Eligibility calls done. 	|
+| [Payment](https://docs.swasth.app/v0.7-draft/hcx-technical-specifications/open-protocol/key-components-building-blocks/api-structure#payments) 	| This is a payment notification API which is done by the payer to the provider notifying them that the payment is done.                                                                                	|
+| [Status API](https://docs.hcxprotocol.io/hcx-technical-specifications/open-protocol/key-components-building-blocks/api-structure#hcx-status)   	| This API is useful for knowing the Status of the API call.                                                                                                                                            	|
+| [Registry Search API](https://docs.hcxprotocol.io/hcx-technical-specifications/open-protocol/registries)                                       	| This API is useful in finding a registered user in HCX.                                                                                                                                               	|
 
 
 ## Key integration flows 
@@ -98,13 +99,13 @@ Sample Postman collection to do these above calls in present in the Appendix Sec
 
 ## Parsing and creating the Payload for HCX APIs
 
-To ensure that sensitive information in the actual domain objects is not accessible even to the HCX, protocol requires the payload defined by the domain data specifications to be encrypted using a separate asymmetric encryption key of the final recipient established at the time of participant onboarding into the registry. API then carries the encrypted value of the payload. The payload encryption is expected to be performed using JSON web encryption[ RFC7516](https://datatracker.ietf.org/doc/html/rfc7516) as per algorithm and enclosed values fixed in the **protected headers** section above. At this point in time, no unprotected headers are envisioned in the HCX protocol. We also do not envision multiple recipient delivery in the current version of the HCX protocol.
+To ensure that sensitive information in the actual domain objects is not accessible even to the HCX, the protocol requires the payload defined by the domain data specifications to be encrypted using a separate asymmetric encryption key of the final recipient established at the time of participant onboarding into the registry. API then carries the encrypted value of the payload. The payload encryption is expected to be performed using JSON web encryption[ RFC7516](https://datatracker.ietf.org/doc/html/rfc7516) as per the algorithm and enclosed values fixed in the **protected headers** section above. At this point in time, no unprotected headers are envisioned in the HCX protocol. We also do not envision multiple recipient delivery in the current version of the HCX protocol.
 
 More information available about payload encryption/decryption is available in the [Message Security section](https://docs.swasth.app/hcx-specifications/hcx-technical-specifications/open-protocol/data-security-and-privacy/message-security-and-integrity) in the specifications. 
 
 Payors/Providers system needs to perform the following steps when a payload is received. HCX team has also developed a Mock Payor/Provider system which also performs the same steps as given below:
 
-### Key steps to perform when encrypted payload is received
+### Key steps to perform when an encrypted payload is received
 
 1. Ensure Request and Response structure for APIs will follow HCX Specifications as done in HCX APIs [API Specifications](https://raw.githubusercontent.com/Swasth-Digital-Health-Foundation/hcx-specs/v0.7/API%20Definitions/openapi_hcx.yaml)
 2. Authenticate the API caller (HCX) validity using the bearer token in the HTTP request.
@@ -113,28 +114,30 @@ Payors/Providers system needs to perform the following steps when a payload is r
 5. Perform schema validations for the decrypted ciphertext which contains FHIR Object in JSON format as per Swasth FHIR implementation.   [Swasth FHIR profiles](https://swasth-digital-health-foundation.github.io/standards/output/index.html)
 6. Validate the FHIR object(JSON) for Business validations. 
 7. Create the acknowledgement response to be sent back to HCX. Schema for response can be found [here](https://raw.githubusercontent.com/Swasth-Digital-Health-Foundation/hcx-specs/v0.7/API%20Definitions/openapi_hcx.yaml) \
-Following operations will be performed to form the response body for API call received:
+Following operations will be performed to form the response body for the API call received:
     1. timestamp is generated while sending the response
-    2. correlation_id and api_call_id is extracted from the payload after decoding the header from the payload
+    2. correlation_id and api_call_id are extracted from the payload after decoding the header from the payload
 
-Sample: Success response \
-	{
-        "timestamp": "2022-02-11T09:43:35.156+0000",
-        "correlation_id": "1661b567-ebdf-491f-a29b-f49ab1c0a09c",
-        "api_call_id": "8fa9a8bc-aab4-4260-927d-0186456bfd9a"
-    }
+Sample Success Response:
+```JSON
+{
+  "timestamp": "2022-02-11T09:43:35.156+0000",
+  "correlation_id": "1661b567-ebdf-491f-a29b-f49ab1c0a09c",
+  "api_call_id": "8fa9a8bc-aab4-4260-927d-0186456bfd9a"
+}
+```
 
 
-8. Perform the business logic with the FHIR object received in the incoming request payload. This step would be specific to you platform and may require mapping incoming FHIR payload attributes to your internal data structure. Receive the final response from your internal system and use steps below to send the corresponding callback response to the sender of the request. 
+8. Perform the business logic with the FHIR object received in the incoming request payload. This step would be specific to you platform and may require mapping incoming FHIR payload attributes to your internal data structure. Receive the final response from your internal system and use the steps below to send the corresponding callback response to the sender of the request. 
 9. Create the encrypted payload for on action call to be sent to the sender as detailed in the next section.
 10. API request body for on_action can be of one of the following schemas (depending on the nature of the response):
     3. #/components/schemas/JWEPayload
     4. #/components/schemas/ProtocolResponse
-        1. Refer [HCX API specficications](https://raw.githubusercontent.com/Swasth-Digital-Health-Foundation/hcx-specs/v0.7/API%20Definitions/openapi_hcx.yaml) for more details on the schema.
+        1. Refer to [HCX API specficications](https://raw.githubusercontent.com/Swasth-Digital-Health-Foundation/hcx-specs/v0.7/API%20Definitions/openapi_hcx.yaml) for more details on the schema.
 
 ### Key steps to create and send the callback response to an incoming call
 
-A Request body for on_action calls needs to be created. Creating the HCX Protocol headers for response would need few details from the protocol header of the incoming request, hence please ensure that it was preserved. Following steps needs to be performed to create the payload for the callback response:
+A Request body for on_action calls needs to be created. Creating the HCX Protocol headers for response would need a few details from the protocol header of the incoming request, hence please ensure that it was preserved. The following steps needs to be performed to create the payload for the callback response:
 
 1. Update sender id with your id.
 2. Update recipient id with the id of the sender of the incoming request.
@@ -152,24 +155,24 @@ A Request body for on_action calls needs to be created. Creating the HCX Protoco
 6. Payload for the request body for the callabck (on_check/on_submit) will be a sample FHIR object as per the specifications. Eg. if coverageeligibility/check call has been made with payload as CoverageEligibilityRequest document then response should have  CoverageEligibilityResponse document in the coverageeligibility/on_check call to the HCX > Provider
 7. Encrypted and sign the response data and protocol headers with Recipient's Public Key which can be accessed using HCX Registry APIs.
 8. A new JWE payload is created with the headers and payload created in the previous steps
-9. If not already available, create the Bearer token using youe Username and Password shared during onboarding process Below is the curl snippet for token generation
-`
+9. If not already available, create the Bearer token using your Username and Password shared during the onboarding process. Below is the curl snippet for token generation.
+```shell
 curl --location --request POST 'http://a9dd63de91ee94d59847a1225da8b111-273954130.ap-south-1.elb.amazonaws.com:8080/auth/realms/swasth-health-claim-exchange/protocol/openid-connect/token' \
 --header 'content-type: application/x-www-form-urlencoded' \
 --data-urlencode 'client_id=registry-frontend' \
 --data-urlencode 'username=<your_registration_id>' \
 --data-urlencode 'password=<your_password>' \
 --data-urlencode 'grant_type=password'
-`
-10. Post the callabck to the HCX using Bearer token and payload.
+```
+10. Post the callback to the HCX using Bearer token and payload.
 
 
 ## Testing the integration 
 
 ### General guidelines for the API call:
 
-* Examples of how to do the calls are in the sample postman collection in Appendix Section.
-* Ascertain recipient detail, get public key from registry 
+* Examples of how to do the calls are in the sample postman collection in the Appendix Section.
+* Ascertain recipient detail, get the public key from the registry 
 * Create corresponding FHIR payload. For testing HCX API integrations, you can choose to use dummy payloads 
 * Create relevant protocol headers
 * Use JWEHelper (or your own code) to generate encrypted/encoded payload
@@ -181,7 +184,7 @@ curl --location --request POST 'http://a9dd63de91ee94d59847a1225da8b111-27395413
 
 2. Check Eligibility API : 
 Call : [http://staging-hcx.swasth.app/api/v1/coverageeligibility/check](http://staging-hcx.swasth.app/api/v1/coverageeligibility/check)
-On Call : [http://staging-hcx.swasth.app/api/v1/coverageeligibility/on_check](http://staging-hcx.swasth.app/api/v1/coverageeligibility/on_check) \
+On Call : [http://staging-hcx.swasth.app/api/v1/coverageeligibility/on_check](http://staging-hcx.swasth.app/api/v1/coverageeligibility/on_check)
 
 3. Preauth API:
 Call: [http://staging-hcx.swasth.app/api/v1/preauth/submit](http://staging-hcx.swasth.app/api/v1/preauth/submit) 
@@ -211,11 +214,11 @@ Please find the table stating the range of error codes and it’s meanings in th
 ## Tools
 
 1. Helper Library in Java for Payload creation
-JWE Helper Library is available on swasth github repo to create the JWE encrypted payload to be sent to HCX Protocol APIs. Link is available in github [https://github.com/Swasth-Digital-Health-Foundation/jwe-helper](https://github.com/Swasth-Digital-Health-Foundation/jwe-helper)
+JWE Helper Library is available on the Swasth GitHub repository to create the JWE encrypted payload to be sent to HCX Protocol APIs. Link is available in github [https://github.com/Swasth-Digital-Health-Foundation/jwe-helper](https://github.com/Swasth-Digital-Health-Foundation/jwe-helper)
 
 2. Sample Postman collection 
 
-    2.1 For Provider: [https://www.getpostman.com/collections/8b753e87dee7ab82b99b](https://www.getpostman.com/collections/8b753e87dee7ab82b99b) \
+    2.1 For Provider: [https://www.getpostman.com/collections/8b753e87dee7ab82b99b](https://www.getpostman.com/collections/8b753e87dee7ab82b99b)
 
     2.2 For Payer : [https://www.getpostman.com/collections/ee632a423856a5434e1a](https://www.getpostman.com/collections/ee632a423856a5434e1a)
 
