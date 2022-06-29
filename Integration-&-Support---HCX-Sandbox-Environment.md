@@ -136,7 +136,7 @@ Below are the HCX Protocol API details. These APIs use the `HTTP Post` method:
 
 Please find the table stating the range of error codes and their meanings in the attached document. [Error codes](https://docs.google.com/document/d/1737Ykj6VhXdzRYXCBg9UcOlpSudHRjQBBHwRaEQMIZI/edit#)
 
-2. Reporting an issue for more help - Please use GitHub Issues on this repository to report the integration issues.
+2. Reporting an issue for more help - Please use [GitHub Issues](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/issues) on this repository to report the integration issues.
 
 ## Tools to help
 
