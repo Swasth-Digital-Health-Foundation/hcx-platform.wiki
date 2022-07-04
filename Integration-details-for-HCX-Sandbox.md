@@ -46,14 +46,28 @@ The detailed background for HCX can be found [here](https://docs.hcxprotocol.io/
 
 Please understand and follow the below steps to onboard and integrate with Swasth's HCX Sandbox Environment.
 
-1. [Onboarding onto HCX Sandbox](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Onboarding-onto-HCX-Sandbox)
-    - [How to initiate Onboarding](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Onboarding-onto-HCX-Sandbox#how-to-initiate-onboarding)
-    - [How to generate an Access Token](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Onboarding-onto-HCX-Sandbox#how-to-generate-an-access-token)
-2. [Integration & Support](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-&-Support---HCX-Sandbox-Environment)
-    - [Key Integration Flows](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-&-Support---HCX-Sandbox-Environment#key-integration-flows)
+
+1. [Onboarding to Sandbox](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Onboarding-onto-HCX-Sandbox)
+2. [Key flows](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-&-Support---HCX-Sandbox-Environment#key-integration-flows)
+    - [As a provider](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-&-Support---HCX-Sandbox-Environment#as-a-provider) 
+    - [As a payer](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-&-Support---HCX-Sandbox-Environment#as-a-payer)
+    - _As an HIU/ISNP - TBD_
     - [Important APIs](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-&-Support---HCX-Sandbox-Environment#important-apis)
-    - [Managing Payload: Parsing and creating the Payload for HCX APIs](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-&-Support---HCX-Sandbox-Environment#managing-payload-parsing-and-creating-the-payload-for-hcx-apis)
-    - [Testing the integration](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-&-Support---HCX-Sandbox-Environment#testing-the-integration)
-        - [Sandbox Environment Details](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-&-Support---HCX-Sandbox-Environment#sandbox-environment-details)
-        - [Resolving Issues](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-&-Support---HCX-Sandbox-Environment#resolving-issues)
-        - [Tools to help](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-&-Support---HCX-Sandbox-Environment#tools-to-help)
+3. _Typical integration architecture - TBD_
+4. [Managing payloads](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-&-Support---HCX-Sandbox-Environment#managing-payload-parsing-and-creating-the-payload-for-hcx-apis)
+    - Processing incoming payloads (Key steps to perform when an encrypted payload is received)
+    - Formulating outgoing payloads (Key steps to create and send the callback response to an incoming call)
+5. [Testing the integration](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-&-Support---HCX-Sandbox-Environment#testing-the-integration)
+    - Testing Incoming APIs
+        - Standalone testing using postman collection(s)
+        - Testing via HCX Sandbox 
+            - With mock counterparty 
+            - With actual counterparty
+    - Testing outgoing APIs and response callbacks
+        - Testing via HCX sandbox
+        - With mock counterparty 
+        - With actual counterparty
+6. [Resources](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-Resources)
+    - [Tools](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-Resources#tools) (JWE library, FHIR resources etc.)
+    - [Seeking help](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-Resources#seeking-help) (Issue resolution)
+
