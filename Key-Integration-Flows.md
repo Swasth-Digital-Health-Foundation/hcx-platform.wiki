@@ -35,29 +35,3 @@ Below are the key Business APIs of the HCX Gateway.
 | [Status API](https://docs.hcxprotocol.io/hcx-technical-specifications/open-protocol/key-components-building-blocks/api-structure#hcx-status)   	| This API is useful for knowing the Status of the API call.                                                                                                                                            	|
 | [Registry Search API](https://docs.hcxprotocol.io/hcx-technical-specifications/open-protocol/registries)                                       	| This API is useful in finding a registered user in HCX.                                                                                                                                               	|
 
-
-### Testing the integration
-
-Below are the general guidelines to construct the request body and make an API call.
-
-* Examples of how to do the calls are in the sample postman collection in the Appendix Section.
-* Ascertain recipient detail, get the public key from the registry.
-* Create corresponding FHIR payload. For testing HCX API integrations, you can choose to use dummy payloads.
-* Create relevant protocol headers.
-* Use JWEHelper (or your own code) to generate encrypted/encoded payload.
-
-
-### Sandbox Environment Details
-
-Base Path for the Sandbox Environment: https://staging-hcx.swasth.app/api/v1
-
-Below are the HCX Protocol API details. These APIs use the `HTTP Post` method:
-
-| Scenario                   	| Request                                                         	| Callback                                                           	|
-|----------------------------	|-----------------------------------------------------------------	|--------------------------------------------------------------------	|
-| Check Coverage Eligibility 	| https://staging-hcx.swasth.app/api/v1/coverageeligibility/check 	| https://staging-hcx.swasth.app/api/v1/coverageeligibility/on_check 	|
-| Pre-Auth                   	| https://staging-hcx.swasth.app/api/v1/preauth/submit            	| https://staging-hcx.swasth.app/api/v1/preauth/on_submit            	|
-| Claim                      	| https://staging-hcx.swasth.app/api/v1/claim/submit              	| https://staging-hcx.swasth.app/api/v1/claim/on_submit              	|
-| Payment Notification       	| https://staging-hcx.swasth.app/api/v1/paymentnotice/request     	| https://staging-hcx.swasth.app/api/v1/paymentnotice/on_request     	|
-| Claim Status               	| https://staging-hcx.swasth.app/api/v1/hcx/status                	| https://staging-hcx.swasth.app/api/v1/hcx/on_status
-
