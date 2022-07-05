@@ -65,8 +65,8 @@ Please understand and follow the below steps to onboard and integrate with Swast
             - _With actual counterparty - WIP_
     - [Testing outgoing APIs and response callbacks](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration---Testing-the-integration#testing-outgoing-apis-and-response-callbacks)
         - [Testing via HCX sandbox](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration---Testing-the-integration#testing-via-hcx-sandbox-1)
-        - _With mock counterparty - WIP_
-        - _With actual counterparty - WIP_
+            - _With mock counterparty - WIP_
+            - _With actual counterparty - WIP_
 6. [Resources](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-Resources)
     - [Tools](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-Resources#tools) (JWE library, FHIR resources etc.)
     - [Seeking help](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-Resources#seeking-help) (Issue resolution)
