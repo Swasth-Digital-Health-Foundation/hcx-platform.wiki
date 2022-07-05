@@ -48,11 +48,11 @@ Please understand and follow the below steps to onboard and integrate with Swast
 
 
 1. [Onboarding to Sandbox](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Onboarding-onto-HCX-Sandbox)
-2. [Key flows](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-&-Support---HCX-Sandbox-Environment#key-integration-flows)
-    - [As a provider](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-&-Support---HCX-Sandbox-Environment#as-a-provider) 
-    - [As a payer](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-&-Support---HCX-Sandbox-Environment#as-a-payer)
+2. [Key flows](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Key-Integration-Flows)
+    - [As a provider](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Key-Integration-Flows#as-a-provider) 
+    - [As a payer](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Key-Integration-Flows#as-a-payer)
     - _As an HIU/ISNP - TBD_
-    - [Important APIs](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-&-Support---HCX-Sandbox-Environment#important-apis)
+    - [Important APIs](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Key-Integration-Flows#important-apis)
 3. _Typical integration architecture - TBD_
 4. [Managing payloads](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration---Managing-payloads)
     - [Processing incoming payloads](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration---Managing-payloads#processing-incoming-payloads) (Key steps to perform when an encrypted payload is received)
