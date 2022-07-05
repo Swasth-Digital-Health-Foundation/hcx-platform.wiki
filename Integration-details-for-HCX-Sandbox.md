@@ -2,7 +2,7 @@
 # Integration details for HCX Sandbox 
 
 
-### Objective
+### Context
 
 The main objective of this document is to provide a guideline to the integrators on how to onboard and integrate with Swasth's Sandbox HCX environment. 
 
@@ -54,9 +54,9 @@ Please understand and follow the below steps to onboard and integrate with Swast
     - _As an HIU/ISNP - TBD_
     - [Important APIs](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-&-Support---HCX-Sandbox-Environment#important-apis)
 3. _Typical integration architecture - TBD_
-4. [Managing payloads](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-&-Support---HCX-Sandbox-Environment#managing-payload-parsing-and-creating-the-payload-for-hcx-apis)
-    - Processing incoming payloads (Key steps to perform when an encrypted payload is received)
-    - Formulating outgoing payloads (Key steps to create and send the callback response to an incoming call)
+4. [Managing payloads](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration---Managing-payloads)
+    - [Processing incoming payloads](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration---Managing-payloads#processing-incoming-payloads) (Key steps to perform when an encrypted payload is received)
+    - [Formulating outgoing payloads](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration---Managing-payloads#formulating-outgoing-payloads) (Key steps to create and send the callback response to an incoming call)
 5. [Testing the integration](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-&-Support---HCX-Sandbox-Environment#testing-the-integration)
     - Testing Incoming APIs
         - Standalone testing using postman collection(s)
