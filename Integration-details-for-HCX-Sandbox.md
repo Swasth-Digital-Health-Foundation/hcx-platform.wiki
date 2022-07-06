@@ -58,15 +58,15 @@ Please understand and follow the below steps to onboard and integrate with Swast
     - [Processing incoming payloads](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration---Managing-payloads#processing-incoming-payloads) (Key steps to perform when an encrypted payload is received)
     - [Formulating outgoing payloads](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration---Managing-payloads#formulating-outgoing-payloads) (Key steps to create and send the callback response to an incoming call)
 5. [Testing the integration](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration---Testing-the-integration)
+    - [Standalone testing using postman collection(s)](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration---Testing-the-integration#standalone-testing-using-postman-collections)
     - [Testing Incoming APIs](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration---Testing-the-integration#testing-incoming-apis)
-        - [Standalone testing using postman collection(s)](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration---Testing-the-integration#standalone-testing-using-postman-collections)
         - [Testing via HCX Sandbox](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration---Testing-the-integration#testing-via-hcx-sandbox)
-            - _With mock counterparty - WIP_ 
-            - _With actual counterparty - WIP_
-    - [Testing outgoing APIs and response callbacks](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration---Testing-the-integration#testing-outgoing-apis-and-response-callbacks)
+            - [With mock counterparty](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration---Testing-the-integration#with-mock-counterparty)
+            - [With actual counterparty](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration---Testing-the-integration#with-actual-counterparty)
+    - [Testing outgoing APIs](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration---Testing-the-integration#testing-outgoing-apis)
         - [Testing via HCX sandbox](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration---Testing-the-integration#testing-via-hcx-sandbox-1)
-            - _With mock counterparty - WIP_
-            - _With actual counterparty - WIP_
+            - [With mock counterparty](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration---Testing-the-integration#with-mock-counterparty-1)
+            - [With actual counterparty](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration---Testing-the-integration#with-actual-counterparty-1)
 6. [Resources](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-Resources)
     - [Tools](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-Resources#tools) (JWE library, FHIR resources etc.)
     - [Seeking help](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-Resources#seeking-help) (Issue resolution)
