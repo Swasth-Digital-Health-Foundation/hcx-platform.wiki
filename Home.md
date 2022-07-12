@@ -1,6 +1,6 @@
-### Overview
+## Overview
 
-This is an Open-source implementation of the HCX Specifications. Health Claims Data Exchange (HCX) is an ambitious open source project that aims to define interoperable protocol specifications to enable a multi-party exchange of health claims information.
+This is an Open-source implementation of the HCX Specifications. Health Claims Data Exchange (HCX) is an open source project that aims to define interoperable protocol specifications to enable a multi-party exchange of health claims information.
 
 This repository has the micro-services implementation to support the HCX Specifications. Below are the details of the micro-services we have with this repository.
 
@@ -20,16 +20,19 @@ This repository has the micro-services implementation to support the HCX Specifi
 - [FHIR IG](https://swasth-digital-health-foundation.github.io/standards/output/index.html)
 <Provide a list of document categories that are available in the wiki>
 
-### _Tech design and implementation documents - WIP_
+## Documentation
+This wiki contains the following documentation:
+
+### _1. Tech design and implementation documents - WIP_
 ```
 Work in progress. We will update this section soon...
 ```
-### How an integrator can integrate with a running HCX sandbox
+### 2. Integration documentation
 
-An integrator to join with HCX should first test and validate their HCX Spec implementation using HCX Sandbox environment. Below are the details to integrate with a running HCX sandbox.
-- A running environment with required API implementation from HCX Specification for the Integrator.
-- On boarding onto HCX Sandbox.
-- Test and validate the integration.
+An integrator who wishes to integrate with HCX should first test and validate their HCX Spec implementation using the HCX Sandbox environment. Below are the required steps to integrate with a running HCX sandbox.
+- Integrator have to setup a running environment with required API implementation (as per HCX Specification).
+- Integrators have to Onboard onto HCX Sandbox.
+- Integrators have to test and validate the integration.
 
-This section is targeted to the integrators like Hospitals, clinics, and nursing homes etc, which are health care **Providers** and Insurance companies, TPAs & State Govts etc, which are **Payors**.
+This section of documentation is for the integrators like hospitals, clinics, and nursing homes etc, which are health care **Providers** and Insurance companies, TPAs & State Govts etc, which are **Payors**.
 - [Integration details for HCX Sandbox](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/Integration-details-for-HCX-Sandbox)
