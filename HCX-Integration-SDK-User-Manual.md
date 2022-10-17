@@ -62,7 +62,8 @@ Below are the SDK methods which will help in executing these steps easily.
 ```java
 // Initialising a new request for a workflow
 HCXOutgoingRequest.generate(String fhirPayload, Operations operation, String recipientCode, Map<String,Object> output);
-Responding to the incoming request.
+
+// Responding to the incoming request
 HCXOutgoingRequest.generate(String fhirPayload, Operations operation, String actionJwe, String onActionStatus, Map<String,Object> output);
 ```
 
