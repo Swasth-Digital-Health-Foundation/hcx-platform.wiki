@@ -7,6 +7,24 @@ The SDK implemented using Java programming language and accessible as a jar file
 
 The Javadocs also attached along with the release in github repository for the developers to understand the details about each function of the SDK.
 ### **How to use:**
+
+Steps to add the dependency:
+
+Step 1 : create a folder with name lib in your project.
+
+Step 2: copy the hcx-integrator-sdk-1.0.0.jar file to lib folder.
+
+Step 3 : add the dependency in the pom file.
+```java                 
+<dependency>
+  <groupId>io.hcxprotocol</groupId>
+  <artifactId>hcx-integrator-sdk</artifactid>
+  <version>1.0.0</version>
+  <scope>system</scope>
+  <systempath>${basedir}/lib/integrator-sdk-1.0.0.jar</systempath>
+</dependency>
+```
+
 The SDK expect configuration of the HCX Instance and the participant details to initialise and set the context to use it. The configuration can be given as a Java Map or JSON String. 
 
 It expects the below details as configuration to set the context in the integration environment to use the APIs within the SDK.
