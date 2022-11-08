@@ -8,8 +8,8 @@ The SDK implemented using Java programming language and accessible as a jar file
 The Javadocs also attached along with the release in github repository for the developers to understand the details about each function of the SDK.
 ### **How to use:**
 
-Add the below dependency in the pom file:
-```java                 
+The hcx-integrator-sdk is published to [maven central repository](https://mvnrepository.com/artifact/io.hcxprotocol/hcx-integrator-sdk) and available for consumption. To use the sdk, add the below dependency in the pom file:
+```xml                 
 <dependency>
   <groupId>io.hcxprotocol</groupId>
   <artifactId>hcx-integrator-sdk</artifactid>
