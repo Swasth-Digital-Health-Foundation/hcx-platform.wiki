@@ -38,17 +38,16 @@ Below is the sample code snippet to initialise the SDK.
 
 ```java
 //Define the configuration as a Java Map.
-Map<String, Object> config = new HashMap<String, Object>();
-config.put("protocolBasePath", "http://staging-hcx.swasth.app/api");
-config.put("authBasePath", "http://staging-hcx.swasth.app/auth/realms/swasth-health-claim-exchange/protocol/openid-connect/token");
-config.put("participantCode", "participant01");
-config.put("username", "[participant01@gmail.com](mailto:participant01@gmail.com)");
-config.put("password", "DF34sF@FDS9");
-config.put("encryptionPrivateKey", "Mz-VPPyU4RlcuYv1IwIvzw");
-config.put("igUrl", "https://ig.hcxprotocol.io/v0.7");
-
-// Initialise the HCX Integrator SDK with configuration.
-HCXIntegrator.init(config);
+        Map<String, Object> configMap = new HashMap<>();
+        //configMap.put("protocolBasePath","a851b026063934683964f22c6732f177-1969328968.ap-south-1.elb.amazonaws.com");
+        configMap.put("protocolBasePath", "http://staging-hcx.swasth.app/api/v0.7");
+        configMap.put("participantCode", "<Participant code shared with you>");
+        configMap.put("authBasePath", "http://a9dd63de91ee94d59847a1225da8b111-273954130.ap-south-1.elb.amazonaws.com:8080/auth/realms/swasth-health-claim-exchange/protocol/openid-connect/token");
+        configMap.put("username", "<Email ID used for registration>");
+        configMap.put("password", "<Your Password>");
+        configMap.put("encryptionPrivateKey", "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEF=\n-----END PRIVATE KEY-----");
+        configMap.put("igUrl", "https://ig.hcxprotocol.io/v0.7");
+        HCXIntegrator.init(configMap);
 ```
 
 ### **Processing An Incoming Request:**
