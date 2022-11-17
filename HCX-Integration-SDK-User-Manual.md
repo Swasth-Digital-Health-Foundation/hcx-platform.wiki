@@ -39,7 +39,6 @@ Below is the sample code snippet to initialise the SDK.
 ```java
 //Define the configuration as a Java Map.
 Map<String, Object> configMap = new HashMap<>();
-configMap.put("protocolBasePath","a851b026063934683964f22c6732f177-1969328968.ap-south-1.elb.amazonaws.com");
 configMap.put("protocolBasePath", "http://staging-hcx.swasth.app/api/v0.7");
 configMap.put("participantCode", "<Participant code shared with you>");
 configMap.put("authBasePath", "http://a9dd63de91ee94d59847a1225da8b111-273954130.ap-south-1.elb.amazonaws.com:8080/auth/realms/swasth-health-claim-exchange/protocol/openid-connect/token");
