@@ -71,7 +71,7 @@ System.out.println("output of incoming request " + output);
 
 Please use the Javadocs to understand the input parameters and response from the method.
 
-**Generating An Outgoing Request:**
+### **Generating An Outgoing Request:**
 
 The participant system generate a request payload and send it to other participants of the HCX instance. There are multiple steps involved in generating the final request payload using a FHIR object. The outgoing request payload generated in two scenarios. They are,
 
