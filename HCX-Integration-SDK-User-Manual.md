@@ -12,7 +12,7 @@ The hcx-integrator-sdk is published to [maven central repository](https://mvnrep
 ```xml                 
 <dependency>
   <groupId>io.hcxprotocol</groupId>
-  <artifactId>hcx-integrator-sdk</artifactid>
+  <artifactId>hcx-integrator-sdk</artifactId>
   <version>1.0.0</version>
 </dependency>
 ```
