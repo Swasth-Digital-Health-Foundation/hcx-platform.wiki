@@ -3,9 +3,7 @@ The HCX Platform providing the REST API interface to integrate and access the pl
 
 The HCX Integration SDK abstract most of these operations and make it simple for the participants to work with the HCX Platform.
 ### **About HCX Integration SDK:**
-The SDK implemented using Java programming language and accessible as a jar file. The latest version of the SDK jar is available in github repository. We will soon publish it to maven central repository and provide the details.
-
-The Javadocs also attached along with the release in github repository for the developers to understand the details about each function of the SDK.
+The SDK implemented using Java programming language and accessible as a jar file. The Javadocs also attached along with the release in github repository for the developers to understand the details about each function of the SDK.
 ### **How to use:**
 
 The hcx-integrator-sdk is published to [maven central repository](https://mvnrepository.com/artifact/io.hcxprotocol/hcx-integrator-sdk) and available for consumption. To use the sdk, add the below dependency in the pom file:
