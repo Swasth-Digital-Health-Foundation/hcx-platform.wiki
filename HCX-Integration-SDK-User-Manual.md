@@ -15,7 +15,7 @@ The hcx-integrator-sdk is published to [maven central repository](https://mvnrep
 </dependency>
 ```
 
-The SDK expect configuration of the HCX Instance and the participant details to initialise and set the context to use it. The configuration can be given as a Java Map or JSON String. 
+The SDK expect configuration of the HCX Instance and the participant details to initialise and set the context to use it. The configuration should be given as a Java Map. 
 
 It expects the below details as configuration to set the context in the integration environment to use the APIs within the SDK.
 
@@ -40,7 +40,7 @@ Below is the sample code snippet to initialise the SDK.
 Map<String, Object> configMap = new HashMap<>();
 configMap.put("protocolBasePath", "http://staging-hcx.swasth.app/api/v0.7");
 configMap.put("participantCode", "<Participant code shared with you>");
-configMap.put("authBasePath", "http://a9dd63de91ee94d59847a1225da8b111-273954130.ap-south-1.elb.amazonaws.com:8080/auth/realms/swasth-health-claim-exchange/protocol/openid-connect/token");
+configMap.put("authBasePath", "http://staging-hcx.swasth.app/auth/realms/swasth-health-claim-exchange/protocol/openid-connect/token");
 configMap.put("username", "<Email ID used for registration>");
 configMap.put("password", "<Your Password>");
 configMap.put("encryptionPrivateKey", "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEF=\n-----END PRIVATE KEY-----");
