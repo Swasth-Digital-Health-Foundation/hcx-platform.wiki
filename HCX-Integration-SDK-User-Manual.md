@@ -30,8 +30,6 @@ It expects the below details as configuration to set the context in the integrat
 |encryptionPrivateKey|yes|The private key of the integrator to use it for encryption.|
 |hcxIGBasePath|no|The HCX FHIR IG URL to access the FHIR bundles for validation. If the URL is not provided, default URL will be used.|
 |nrcesIGBasePath|no|The NRCES FHIR IG URL to access the FHIR bundles for validation. If the URL is not provided, default URL will be used.|
-|incomingRequestClass|no|To override any incoming request process methods, implement a custom class and provide the class name here. By default, it will use HCXIncomingRequest class.|
-|outgoingRequestClass|no|To override any outgoing request process methods, implement a custom class and provide the class name here. By default, it will use HCXOutgoingRequest class.|
 
 Please use the “getInstance” static method from HCXIntegrator class by passing the configuration to set the context. The SDK won’t work as expected without calling this method with required configuration details. It throws an exception when we access the SDK without initializing it.
 
@@ -102,54 +100,4 @@ hcxIntegrator.processOutgoingRequest(commonFhirPayload, Operations.COVERAGE_ELIG
 System.out.println("generated payload "+ outmap);
 ```
 
-Please use the Javadocs to understand the input parameters and response from the method.
-
-### **Overriding SDK Methods:**
-Following are the methods in the SDK that can be overriden to customize.
-
-**HCXIncomingRequest Methods:**
-1. process - This is main wrapper class, which processes the JWE Payload based on the Operation to validate and extract the FHIR Object.
-2. validateRequest - Validates the HCX Protocol Headers from the JWE Payload.
-3. decryptPayload - Decrypt the JWE Payload using the Participant System Private Key.
-4. validatePayload - Validates the FHIR Object structure and required attributes using FHIR IG.
-5. sendResponse - Generates the HCX Protocol API response using validation errors and the output object.
-
-**HCXOutgoingRequest Methods:**
-1. process - This is main wrapper class, which is used to generates the JWE Payload using FHIR Object, Operation and other parameters part of input. This method is used to handle the action and on_action API request based on the parameters.
-2. validatePayload - Validates the FHIR Object structure and required attributes using FHIR IG.
-3. createHeader - Creates the HCX Protocol Headers using the input parameters.
-4. encryptPayload - It generates JWE Payload using the HCX Protocol Headers and FHIR object. The JWE Payload follows RFC7516.
-5. initializeHCXCall - Uses the input parameters and the SDK configuration to call HCX Gateway REST API based on the operation.
-
-Below is the example of overriding validateRequest method in HCXIncomingRequest.
-```java
-package org.example.impl;
-
-public class CustomIncomingRequest extends HCXIncomingRequest {
-    
-    @Override
-    public boolean validateRequest(String jwePayload, Operations operation, Map<String, Object> error) {
-        //custom implementation
-    }
-}
-```
-
-To use the customized class in process the incoming request, we have to define the custom class in configuration variables and it will be used during runtime.
-
-```java
-//Define the configuration as a Java Map.
-Map<String, Object> configMap = new HashMap<>();
-configMap.put("protocolBasePath", "http://staging-hcx.swasth.app/api/v0.7");
-configMap.put("participantCode", "<Participant code shared with you>");
-configMap.put("authBasePath", "http://a9dd63de91ee94d59847a1225da8b111-273954130.ap-south-1.elb.amazonaws.com:8080/auth/realms/swasth-health-claim-exchange/protocol/openid-connect/token");
-configMap.put("username", "<Email ID used for registration>");
-configMap.put("password", "<Your Password>");
-configMap.put("encryptionPrivateKey", "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEF=\n-----END PRIVATE KEY-----");
-configMap.put("hcxIGBasePath", "https://ig.hcxprotocol.io/v0.7.1/");
-configMap.put("nrcesIGBasePath", "https://nrces.in/ndhm/fhir/r4/");
-configMap.put("incomingRequestClass", "org.example.impl.CustomIncomingRequest");
-HCXIntegrator hcxIntegrator = HCXIntegrator.getInstance(configMap);
-```
-
-Similarly, we can override the methods in HCXOutgoingRequest.
- 
+Please use the Javadocs to understand the input parameters and response from the method. 
