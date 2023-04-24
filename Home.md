@@ -28,8 +28,8 @@ It expects the below details as configuration to set the context in the integrat
 |username|yes|The username of the integrator in the HCX instance.|
 |password|yes|The password of the integrator in the HCX instance.|
 |encryptionPrivateKey|yes|The private key of the integrator to use it for encryption.|
-|hcxIGBasePath|no|The HCX FHIR IG URL to access the FHIR bundles for validation. If the URL is not provided, default URL will be used.|
-|nrcesIGBasePath|no|The NRCES FHIR IG URL to access the FHIR bundles for validation. If the URL is not provided, default URL will be used.|
+|hcxIGBasePath|no|The path is to HCX FHIR structure definitions zip file to load and validate the FHIR bundles. If the path is not provided, default path will be used.|
+|nrcesIGBasePath|no|The path is to NRCES FHIR structure definitions zip file to load and validate the FHIR bundles. If the path is not provided, default path will be used.|
 |incomingRequestClass|no|To override any incoming request process methods, implement a custom class and provide the class name here. By default, it will use HCXIncomingRequest class.|
 |outgoingRequestClass|no|To override any outgoing request process methods, implement a custom class and provide the class name here. By default, it will use HCXOutgoingRequest class.|
 
