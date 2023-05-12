@@ -46,8 +46,6 @@ configMap.put("authBasePath", "http://a9dd63de91ee94d59847a1225da8b111-273954130
 configMap.put("username", "<Email ID used for registration>");
 configMap.put("password", "<Your Password>");
 configMap.put("encryptionPrivateKey", "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEF=\n-----END PRIVATE KEY-----");
-configMap.put("hcxIGBasePath", "https://host-url/definitions.json.zip");
-configMap.put("nrcesIGBasePath", "https://host-url/definitions.json.zip");
 HCXIntegrator hcxIntegrator = HCXIntegrator.getInstance(configMap);
 ```
 
@@ -145,8 +143,6 @@ configMap.put("authBasePath", "http://a9dd63de91ee94d59847a1225da8b111-273954130
 configMap.put("username", "<Email ID used for registration>");
 configMap.put("password", "<Your Password>");
 configMap.put("encryptionPrivateKey", "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEF=\n-----END PRIVATE KEY-----");
-configMap.put("hcxIGBasePath", "https://host-url/definitions.json.zip");
-configMap.put("nrcesIGBasePath", "https://host-url/definitions.json.zip");
 configMap.put("incomingRequestClass", "org.example.impl.CustomIncomingRequest");
 HCXIntegrator hcxIntegrator = HCXIntegrator.getInstance(configMap);
 ```
