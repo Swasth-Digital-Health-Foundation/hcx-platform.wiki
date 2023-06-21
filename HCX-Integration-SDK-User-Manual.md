@@ -1,24 +1,25 @@
 ### **Introduction:**
-The HCX Platform providing the REST API interface to integrate and access the platform. But, it requires knowledge of the API Specification, process to generate the authorization token, refresh the token and use it in each API etc,.
+The HCX Platform provides a REST API interface to integrate and access the platform. However, working with the API requires knowledge of the API Specification, token generation process, token refresh, and token usage for each API call.
 
-The HCX Integration SDK abstract most of these operations and make it simple for the participants to work with the HCX Platform.
+The HCX Integration SDK abstracts most of these operations making it easier for the participants to work with the HCX Platform.
+
 ### **About HCX Integration SDK:**
-The SDK implemented using Java programming language and accessible as a jar file. The Javadocs also attached along with the release in github repository for the developers to understand the details about each function of the SDK.
-### **How to use:**
+The HCX Integration SDK is implemented in Java and is available as a JAR file. The GitHub repository also includes Javadocs, which provide detailed information about each function of the SDK.
 
-The hcx-integrator-sdk is published to [maven central repository](https://mvnrepository.com/artifact/io.hcxprotocol/hcx-integrator-sdk) and available for consumption. To use the sdk, add the below dependency in the pom file:
+### **How to use:**
+To use the SDK, add the following dependency to your pom.xml file from the [Maven Central Repository](https://mvnrepository.com/artifact/io.hcxprotocol/hcx-integrator-sdk):
+
 ```xml                 
 <dependency>
   <groupId>io.hcxprotocol</groupId>
   <artifactId>hcx-integrator-sdk</artifactId>
-  <version>1.0.3</version>
+  <version>1.0.5</version>
 </dependency>
 ```
 
-The SDK expect configuration of the HCX Instance and the participant details to initialise and set the context to use it. The configuration should be given as a Java Map. 
+The SDK expects configuration of the HCX Instance and participant details to initialize and set the context for usage. The configuration can be provided as a Java Map or a JSON string.
 
-It expects the below details as configuration to set the context in the integration environment to use the APIs within the SDK.
-
+The following configuration details are required to set the context in the integration environment for using the SDK:
 
 |**Config Variable Name**|**Mandatory**|**Details**|
 | :-: | :-: | :-: |
@@ -28,8 +29,9 @@ It expects the below details as configuration to set the context in the integrat
 |username|yes|The username of the integrator in the HCX instance.|
 |password|yes|The password of the integrator in the HCX instance.|
 |encryptionPrivateKey|yes|The private key of the integrator to use it for encryption.|
-|hcxIGBasePath|no|The HCX FHIR IG URL to access the FHIR bundles for validation. If the URL is not provided, default URL will be used.|
-|nrcesIGBasePath|no|The NRCES FHIR IG URL to access the FHIR bundles for validation. If the URL is not provided, default URL will be used.|
+|incomingRequestClass|no|To override any incoming request process methods, implement a custom class and provide the class name here. By default, it will use HCXIncomingRequest class.|
+|outgoingRequestClass|no|To override any outgoing request process methods, implement a custom class and provide the class name here. By default, it will use HCXOutgoingRequest class.|
+|fhirValidationEnabled|no|Flag to enable/disable FHIR validations. By default, the flag will be set to true.|
 
 Please use the “getInstance” static method from HCXIntegrator class by passing the configuration to set the context. The SDK won’t work as expected without calling this method with required configuration details. It throws an exception when we access the SDK without initializing it.
 
@@ -40,24 +42,23 @@ Below is the sample code snippet to initialise the SDK.
 Map<String, Object> configMap = new HashMap<>();
 configMap.put("protocolBasePath", "http://staging-hcx.swasth.app/api/v0.7");
 configMap.put("participantCode", "<Participant code shared with you>");
-configMap.put("authBasePath", "http://staging-hcx.swasth.app/auth/realms/swasth-health-claim-exchange/protocol/openid-connect/token");
+configMap.put("authBasePath", "http://a9dd63de91ee94d59847a1225da8b111-273954130.ap-south-1.elb.amazonaws.com:8080/auth/realms/swasth-health-claim-exchange/protocol/openid-connect/token");
 configMap.put("username", "<Email ID used for registration>");
 configMap.put("password", "<Your Password>");
 configMap.put("encryptionPrivateKey", "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEF=\n-----END PRIVATE KEY-----");
-configMap.put("hcxIGBasePath", "https://ig.hcxprotocol.io/v0.7.1/");
-configMap.put("nrcesIGBasePath", "https://nrces.in/ndhm/fhir/r4/");
 HCXIntegrator hcxIntegrator = HCXIntegrator.getInstance(configMap);
 ```
 
 ### **Processing An Incoming Request:**
-The participant system implements the HCX Protocol API Specification. The incoming request payload from other participants via HCX instance will have the FHIR object. It requires validation, decryption and other steps top process it. Below is the SDK method which will help in executing these steps easily.
+The participant system implements the HCX Protocol API Specification. The incoming request payload from other participants via HCX instance will contain a FHIR object, which needs to undergo validation, decryption, and other processing steps. To simplify these steps, the SDK provides a method for processing incoming requests:
 
 ```java
 //Processing an incoming request to extract the FHIR object.
 HCXIntegrator.getInstance(configMap).processIncoming(String jwePayload, Operations operation, Map<String, Object> output);
+```
 
-
-Sample code for processing an incoming request. For reference, a sample JWE payload is also provided.
+Here's a sample code snippet that demonstrates how to process an incoming request using the SDK. For reference, a sample JWE payload is also provided:
+```java
 //Processing an incoming request
 HCXIntegrator hcxIntegrator = HCXIntegrator.getInstance(configMap);
 Map<String, Object> output = new HashMap<>();
@@ -73,19 +74,24 @@ Please use the Javadocs to understand the input parameters and response from the
 
 ### **Generating An Outgoing Request:**
 
-The participant system generate a request payload and send it to other participants of the HCX instance. There are multiple steps involved in generating the final request payload using a FHIR object. The outgoing request payload generated in two scenarios. They are,
+The participant system generates a request payload and send it to other participants of the HCX instance. The process involves multiple steps using a FHIR object. There are two scenarios for generating the outgoing request payload:
 
 1. Initialising a new request for a workflow.
-1. Responding to the incoming request.
+2. Responding to the incoming request.
 
 Below are the SDK methods which will help in executing these steps easily.
+
 ```java
 // Initialising a new request for a workflow
 HCXIntegrator.getInstance(configMap).processOutgoingRequest(String fhirPayload, Operations operation, String recipientCode, String apiCallId, String correlationId, Map<String,Object> domainHeaders, Map<String,Object> output);
 
 // Responding to the incoming request
 HCXIntegrator.getInstance(configMap).processOutgoingCallback(String fhirPayload, Operations operation, String apiCallId, String actionJwe, String onActionStatus, Map<String,Object> domainHeaders, Map<String,Object> output);
+```
 
+Here's an example of using these methods:
+
+```java
 //Sample code
 HCXIntegrator hcxIntegrator = HCXIntegrator.getInstance(configMap);
 Map<String, Object> domainHeaders = new HashMap<>();
@@ -100,4 +106,51 @@ hcxIntegrator.processOutgoingRequest(commonFhirPayload, Operations.COVERAGE_ELIG
 System.out.println("generated payload "+ outmap);
 ```
 
-Please use the Javadocs to understand the input parameters and response from the method. 
+Please use the Javadocs to understand the input parameters and response from the method.
+
+### **Overriding SDK Methods:**
+The SDK provides several methods that can be overridden for customization purposes:
+
+**HCXIncomingRequest Methods:**
+1. process - This is main wrapper class, which processes the JWE Payload based on the Operation to validate and extract the FHIR Object.
+2. validateRequest - Validates the HCX Protocol Headers from the JWE Payload.
+3. decryptPayload - Decrypt the JWE Payload using the Participant System Private Key.
+4. validatePayload - Validates the FHIR Object structure and required attributes using FHIR IG.
+5. sendResponse - Generates the HCX Protocol API response using validation errors and the output object.
+
+**HCXOutgoingRequest Methods:**
+1. process - This is main wrapper class, which is used to generates the JWE Payload using FHIR Object, Operation and other parameters part of input. This method is used to handle the action and on_action API request based on the parameters.
+2. validatePayload - Validates the FHIR Object structure and required attributes using FHIR IG.
+3. createHeader - Creates the HCX Protocol Headers using the input parameters.
+4. encryptPayload - It generates JWE Payload using the HCX Protocol Headers and FHIR object. The JWE Payload follows RFC7516.
+5. initializeHCXCall - Uses the input parameters and the SDK configuration to call HCX Gateway REST API based on the operation.
+
+Below is the example of overriding validateRequest method in HCXIncomingRequest.
+```java
+package org.example.impl;
+
+public class CustomIncomingRequest extends HCXIncomingRequest {
+    
+    @Override
+    public boolean validateRequest(String jwePayload, Operations operation, Map<String, Object> error) {
+        //custom implementation
+    }
+}
+```
+
+To use the customized class in process the incoming request, we have to define the custom class in configuration variables and it will be used during runtime.
+
+```java
+//Define the configuration as a Java Map.
+Map<String, Object> configMap = new HashMap<>();
+configMap.put("protocolBasePath", "http://staging-hcx.swasth.app/api/v0.7");
+configMap.put("participantCode", "<Participant code shared with you>");
+configMap.put("authBasePath", "http://a9dd63de91ee94d59847a1225da8b111-273954130.ap-south-1.elb.amazonaws.com:8080/auth/realms/swasth-health-claim-exchange/protocol/openid-connect/token");
+configMap.put("username", "<Email ID used for registration>");
+configMap.put("password", "<Your Password>");
+configMap.put("encryptionPrivateKey", "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEF=\n-----END PRIVATE KEY-----");
+configMap.put("incomingRequestClass", "org.example.impl.CustomIncomingRequest");
+HCXIntegrator hcxIntegrator = HCXIntegrator.getInstance(configMap);
+```
+
+Similarly, you can override methods in HCXOutgoingRequest to customize their behavior. 
