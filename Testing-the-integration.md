@@ -19,9 +19,7 @@ Below are the HCX Protocol API details. These APIs use the HTTP **`Post`** metho
 
 #### Mock Server Details
 
-Base Path for the Mock Server in Sandbox Environment: https://staging-hcx.swasth.app/mock
-
-The Participant details to use to send the requests to Mock Server in Sandbox environment.
+The Participant details to use to send the requests to Mock Server in Sandbox environment. 
 
 | Participant | Code                                   |
 |-------------|----------------------------------------|
