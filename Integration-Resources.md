@@ -2,17 +2,16 @@
 
 ### Tools
 
-#### [JWE Helper Library](https://github.com/Swasth-Digital-Health-Foundation/jwe-helper)
-The JWE Helper Library is helpful to create the JWE encrypted payload for the Protocol APIs. It is built using JAVA Programming Language. The source code is available at [Swasth GitHub Repository]((https://github.com/Swasth-Digital-Health-Foundation/jwe-helper)).
+#### [HCX Integration SDK](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/wiki/HCX-Integration-SDK-User-Manual)
+The HCX Integration SDK is helpful to generate outgoing request to HCX and process incoming request from HCX. It is built using JAVA Programming Language. The source code is available at [Swasth GitHub Repository]((https://github.com/Swasth-Digital-Health-Foundation/integration-sdks)).
 
 #### Postman Collection
 Using Postman Client Tool, we created the collection for the Provider and Payer. Please use the below links to download and import them onto your machine.
 
-1. [For Provider](https://www.getpostman.com/collections/8b753e87dee7ab82b99b)
-2. [For Payer](https://www.getpostman.com/collections/ee632a423856a5434e1a)
+1. [Postman collection link](https://api.postman.com/collections/25461368-8899e744-a29e-4b08-9d7f-2188bb3c93d0?access_key=PMAT-01H4FXPQSJMTNTP67EAQVX4D6K)
 
 #### _Sample FHIR Object - WIP_
-The HCX Domain specifications group is working on creating the FHIR object. The sample FHIR objects are committed and available at [GitHub](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/tree/sprint-14/demo-app/sample%20FHIR).
+The HCX Domain specifications group is working on creating the FHIR object. The sample FHIR objects are committed and available at [GitHub](https://github.com/Swasth-Digital-Health-Foundation/hcx-platform/tree/sprint-37/demo-app/sample%20FHIR).
 
 ### Seeking help
 We defined the error codes for all the possible scenarios where there is a chance to have an error condition. The Protocol API(s) will return one of the error codes in case of the request failure. Please use the below details to understand them.
