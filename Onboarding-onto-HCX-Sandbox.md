@@ -1,6 +1,6 @@
 ### How to initiate onboarding
 
-To onboard into HCX, send an email to [hcx@swasthapp.org](mailto:hcx@swasthapp.org). \
+To onboard into HCX, send an email to [hcx@swasthapp.org](mailto:hcx@swasthapp.org). You can also onboard yourself on the staging environment using the  [Onboarding link](https://staging-hcx.swasth.app/onboarding/register)
 Please note you will need to provide relevant information while registration submission. The details of the information asked can be found [here](https://docs.hcxprotocol.io/hcx-technical-specifications/open-protocol/registries).
 
 Once your onboarding is completed, you will receive an auto-generated email(s) on your registered email address.
