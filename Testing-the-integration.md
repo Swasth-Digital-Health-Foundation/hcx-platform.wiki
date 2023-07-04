@@ -19,7 +19,7 @@ Below are the HCX Protocol API details. These APIs use the HTTP **`Post`** metho
 
 #### Mock Server Details
 
-The Participant details to use to send the requests to Mock Server in Sandbox environment. 
+Please use the below participant code to send the requests to Mock Server in Sandbox environment. 
 
 | Participant | Code                                   |
 |-------------|----------------------------------------|
