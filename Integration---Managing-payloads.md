@@ -14,7 +14,7 @@ The Payers/Providers system needs to perform the following steps when a payload 
 2. Authenticate the API caller (HCX) validity using the bearer token in the HTTP request.
 3. Decode the header in the payload and do HCX Protocol Header validation as per the document [Protocol Errors](https://docs.hcxprotocol.io/hcx-technical-specifications/open-protocol/key-components-building-blocks/error-descriptions)
 4. Verify signature and Decrypt the payload using your private key (as the sender is expected to encrypt the payload using your public key). You can use your respective tech stack libraries for JWE to perform this step. 
-5. Perform schema validations for the decrypted ciphertext which contains FHIR Object in JSON format as per [Swasth FHIR](https://swasth-digital-health-foundation.github.io/standards/output/index.html) implementation.
+5. Perform schema validations for the decrypted ciphertext which contains FHIR Object in JSON format as per [Swasth FHIR](https://ig.hcxprotocol.io/v0.7.1/index.html) implementation.
 6. Validate the FHIR object(JSON) for Business validations.
 7. Create the acknowledgement response to be sent back to HCX. Schema for response can be found [here](https://raw.githubusercontent.com/Swasth-Digital-Health-Foundation/hcx-specs/v0.7/API%20Definitions/openapi_hcx.yaml) \
 Following operations will be performed to form the response body for the API call received:
