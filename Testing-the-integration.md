@@ -11,11 +11,11 @@ Below are the HCX Protocol API details. These APIs use the HTTP **`Post`** metho
 
 | Scenario                   	| Request                                                         	| Callback                                                           	|
 |----------------------------	|-----------------------------------------------------------------	|--------------------------------------------------------------------	|
-| Check Coverage Eligibility 	| https://staging-hcx.swasth.app/api/v1/coverageeligibility/check 	| https://staging-hcx.swasth.app/api/v1/coverageeligibility/on_check 	|
-| Pre-Auth                   	| https://staging-hcx.swasth.app/api/v1/preauth/submit            	| https://staging-hcx.swasth.app/api/v1/preauth/on_submit            	|
-| Claim                      	| https://staging-hcx.swasth.app/api/v1/claim/submit              	| https://staging-hcx.swasth.app/api/v1/claim/on_submit              	|
-| Payment Notification       	| https://staging-hcx.swasth.app/api/v1/paymentnotice/request     	| https://staging-hcx.swasth.app/api/v1/paymentnotice/on_request     	|
-| Claim Status               	| https://staging-hcx.swasth.app/api/v1/hcx/status                	| https://staging-hcx.swasth.app/api/v1/hcx/on_status
+| Check Coverage Eligibility 	| https://staging-hcx.swasth.app/api/v0.7/coverageeligibility/check 	| https://staging-hcx.swasth.app/api/v0.7/coverageeligibility/on_check 	|
+| Pre-Auth                   	| https://staging-hcx.swasth.app/api/v0.7/preauth/submit            	| https://staging-hcx.swasth.app/api/v0.7/preauth/on_submit            	|
+| Claim                      	| https://staging-hcx.swasth.app/api/v0.7/claim/submit              	| https://staging-hcx.swasth.app/api/v0.7/claim/on_submit              	|
+| Payment Notification       	| https://staging-hcx.swasth.app/api/v0.7/paymentnotice/request     	| https://staging-hcx.swasth.app/api/v0.7/paymentnotice/on_request     	|
+| Claim Status               	| https://staging-hcx.swasth.app/api/v0.7/hcx/status                	| https://staging-hcx.swasth.app/api/v0.7/hcx/on_status
 
 #### Mock Server Details
 
